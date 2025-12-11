@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Mandatory fields to Initiate WC Health Form</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://live.zwidgets.com/js-sdk/1.2/ZohoEmbededAppSDK.min.js"></script>
+</head>
+<!-- <div class="mt-4 px-4">Details Required</div> -->
+
+<body class="bg-slate-50 text-slate-800">
+  <div class="max-w-3xl mx-auto p-6">
+    <main class="bg-white shadow-sm rounded-lg p-6">
+      <form id="deal-form" class="space-y-6">
+        <input type="hidden" id="record-id" />
+        <!-- Type of Retreat / Package (inline suggestions) -->
+        <div id="type-retreat-wrap" class="mb-4">
+          <label for="type-retreat" class="block text-sm font-medium text-slate-700">Type of Retreat / Package<span
+              class="text-red-500">*</span></label>
+          <div class="mt-1">
+            <input id="type-retreat" name="Package" autocomplete="off"
+              class="w-full rounded-md border border-slate-300 px-3 py-2 shadow-sm focus:border-indigo-500 focus:ring focus:ring-indigo-200"
+              type="text" placeholder="Search products by name" />
+            <input type="hidden" id="type-retreat-id" name="Package_id" value="" />
+            <div id="type-retreat-list"
+              class="hidden mt-1 w-full bg-white rounded-md border border-slate-200 text-sm max-h-60 overflow-auto">
+            </div>
+          </div>
+          <div id="type-retreat-error" class="text-red-500 text-xs mt-1 hidden">Please select a retreat package.</div>
+        </div>
+        <!-- 2. Primary Wellness Goal (multiselect) -->
+        <div class="relative" id="primary-wellness-wrap">
+          <label class="block text-sm font-medium text-slate-700">Primary Wellness Goal<span
+              class="text-red-500">*</span></label>
+          <button id="primary-wellness-btn" type="button"
+            class="mt-2 w-full text-left rounded-md border border-slate-300 px-3 py-2 bg-white shadow-sm flex items-center justify-between focus:outline-none">
+            <span id="primary-wellness-placeholder" class="text-sm text-slate-500">Select wellness goals</span>
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-slate-400" fill="none" viewBox="0 0 24 24"
+              stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          <div id="primary-wellness-error" class="text-red-500 text-xs mt-1 hidden">Please select at least one wellness
+            goal.</div>
+
+          <div id="primary-wellness-menu"
+            class="hidden absolute z-50 mt-1 w-full bg-white rounded-md border border-slate-200 shadow-lg p-3 text-sm max-h-56 overflow-auto">
+            <label class="flex items-center gap-2 py-1"><input type="checkbox" value="Healing/Disease Reversal"
+                class="primary-wellness-option" /> Healing/Disease Reversal</label>
+            <label class="flex items-center gap-2 py-1"><input type="checkbox" value="Immunity Boost"
+                class="primary-wellness-option" /> Immunity Boost</label>
+            <label class="flex items-center gap-2 py-1"><input type="checkbox" value="Detox"
+                class="primary-wellness-option" /> Detox</label>
+            <label class="flex items-center gap-2 py-1"><input type="checkbox" value="Weight Management"
+                class="primary-wellness-option" /> Weight Management</label>
+            <label class="flex items-center gap-2 py-1"><input type="checkbox" value="Relaxation"
+                class="primary-wellness-option" /> Relaxation</label>
+            <label class="flex items-center gap-2 py-1"><input type="checkbox" value="Stress Management"
+                class="primary-wellness-option" /> Stress Management</label>
+            <label class="flex items-center gap-2 py-1"><input type="checkbox" value="Fitness"
+                class="primary-wellness-option" /> Fitness</label>
+            <label class="flex items-center gap-2 py-1"><input type="checkbox" value="Ayurvedic Panchakarma"
+                class="primary-wellness-option" /> Ayurvedic Panchakarma</label>
+            <label class="flex items-center gap-2 py-1"><input type="checkbox" value="Emotional Healing"
+                class="primary-wellness-option" /> Emotional Healing</label>
+            <label class="flex items-center gap-2 py-1"><input type="checkbox" value="Injury Management/Rehab"
+                class="primary-wellness-option" /> Injury Management/Rehab</label>
+            <label class="flex items-center gap-2 py-1"><input type="checkbox" value="PCOD/PCOS Management"
+                class="primary-wellness-option" /> PCOD/PCOS Management</label>
+            <label class="flex items-center gap-2 py-1"><input type="checkbox" value="Diabetes Management"
+                class="primary-wellness-option" /> Diabetes Management</label>
+            <label class="flex items-center gap-2 py-1"><input type="checkbox" value="Hypothyroidism Management"
+                class="primary-wellness-option" /> Hypothyroidism Management</label>
+            <label class="flex items-center gap-2 py-1"><input type="checkbox" value="Heart Health"
+                class="primary-wellness-option" /> Heart Health</label>
+            <label class="flex items-center gap-2 py-1"><input type="checkbox" value="IBS Management"
+                class="primary-wellness-option" /> IBS Management</label>
+            <label class="flex items-center gap-2 py-1"><input type="checkbox" value="Other"
+                class="primary-wellness-option" /> Other</label>
+
+            <div class="mt-3 flex justify-end gap-2">
+              <button id="primary-wellness-clear" type="button"
+                class="text-xs px-3 py-1 rounded bg-slate-100 border">Clear</button>
+              <button id="primary-wellness-done" type="button"
+                class="text-xs px-3 py-1 rounded bg-indigo-600 text-white">Done</button>
+            </div>
+          </div>
+
+          <div id="primary-wellness-selected" class="mt-2 flex flex-wrap gap-2 text-sm"></div>
+          <input type="hidden" id="primary_wellness_value" name="Primary_Wellness_Goal" value="" />
+        </div>
+        <!-- 3. Primary Health Form Status -->
+        <div>
+          <label for="primary-health-status" class="block text-sm font-medium text-slate-700">Primary Health Form
+            Status <span class="text-red-500">*</span></label>
+          <select id="primary-health-status" name="Primary_Health_form_Status"
+            class="mt-1 block w-full rounded-md border border-slate-300 px-3 py-2 shadow-sm focus:border-indigo-500 focus:ring"
+            **required**>
+            <option value="">-- select status --</option>
+            <option>Submitted</option>
+            <option>Not Submitted</option>
+            <option>Under Review</option>
+            <option>Approved</option>
+            <option>Not Approved</option>
+            <option>Reports requested</option>
+            <option>Escalation</option>
+            <option>Expired</option>
+          </select>
+          <div id="primary-health-status-error" class="text-red-500 text-xs mt-1 hidden">Please select a health form
+            status.</div>
+        </div>
+        <!-- 4. Type of Rooms -->
+        <div>
+          <label for="type_of_rooms" class="block text-sm font-medium text-slate-700">Type of Rooms<span
+              class="text-red-500">*</span></label>
+          <select id="type_of_rooms" name="Type_of_Rooms"
+            class="mt-1 block w-full rounded-md border border-slate-300 px-3 py-2 shadow-sm focus:border-indigo-500 focus:ring">
+            <option value="">-- select room type --</option>
+            <option>Asoka & Arjuna Garden Groves</option>
+            <option>Asoka & Arjuna Balcony</option>
+            <option>Acacia Lake Grove</option>
+            <option>Amaltas Lake Wellness Suites</option>
+            <option>Mango Tree Villa</option>
+          </select>
+          <div id="type-of-rooms-error" class="text-red-500 text-xs mt-1 hidden">Please select a room type.</div>
+        </div>
+        <!-- 5-7. Nights / Occupancy -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div>
+            <label for="number_of_nights" class="block text-sm font-medium text-slate-700">Number of Nights<span
+                class="text-red-500">*</span></label>
+            <input id="number_of_nights" name="Number_of_Nights" type="number"
+              class="mt-1 block w-full rounded-md border border-slate-300 px-3 py-2 shadow-sm focus:border-indigo-500 focus:ring" />
+            <div id="number-of-nights-error" class="text-red-500 text-xs mt-1 hidden">Number of nights is required.
+            </div>
+          </div>
+
+          <div>
+            <label for="single_occupancy" class="block text-sm font-medium text-slate-700">Single Occupancy<span
+                class="text-red-500">*</span></label>
+            <input id="single_occupancy" name="SGL" type="number"
+              class="mt-1 block w-full rounded-md border border-slate-300 px-3 py-2 shadow-sm focus:border-indigo-500 focus:ring" />
+            <div id="single-occupancy-error" class="text-red-500 text-xs mt-1 hidden">Single occupancy value is
+              required.</div>
+          </div>
+
+          <div>
+            <label for="double_occupancy" class="block text-sm font-medium text-slate-700">Double Occupancy<span
+                class="text-red-500">*</span></label>
+            <input id="double_occupancy" name="DBL" type="number"
+              class="mt-1 block w-full rounded-md border border-slate-300 px-3 py-2 shadow-sm focus:border-indigo-500 focus:ring" />
+            <div id="double-occupancy-error" class="text-red-500 text-xs mt-1 hidden">Double occupancy value is
+              required.</div>
+          </div>
+        </div>
+
+        <!-- Sharer fieldset (hidden by default) -->
+        <fieldset id="sharer-fields" class="mt-4 border border-dashed border-slate-200 rounded-md p-4 hidden">
+          <legend class="text-sm font-medium text-slate-700 px-2">Sharer details</legend>
+          <!-- 8. Contact Name for Double Occupancy (inline suggestions) -->
+          <div id="contact-name-wrap" class="mt-3">
+            <label for="contact-name-double" class="block text-sm font-medium text-slate-700">Contact Name for Double
+              Occupancy</label>
+            <div class="mt-1">
+              <input id="contact-name-double" name="Sharer_Contact_Name" autocomplete="off"
+                class="w-full rounded-md border border-slate-300 px-3 py-2 shadow-sm focus:border-indigo-500 focus:ring"
+                type="text" placeholder="Search contacts by name or phone/email" />
+              <input type="hidden" id="contact-name-double-id" name="Sharer_Contact_Id" value="" />
+              <div id="contact-name-list"
+                class="hidden mt-1 w-full bg-white rounded-md border border-slate-200 text-sm max-h-60 overflow-auto">
+              </div>
+            </div>
+            <div id="contact-name-double-error" class="text-red-500 text-xs mt-1 hidden">Contact Name is required for
+              sharer.</div>
+          </div>
+          <!-- 9. Retreat Name for Sharer (inline suggestions, products) -->
+          <div id="sharer-type-retreat-wrap" class="mt-3">
+            <label for="retreat-name-sharer" class="block text-sm font-medium text-slate-700">Retreat Name for
+              Sharer</label>
+            <div class="mt-1">
+              <input id="retreat-name-sharer" name="Sharer_Product_Name" autocomplete="off"
+                class="w-full rounded-md border border-slate-300 px-3 py-2 shadow-sm focus:border-indigo-500 focus:ring"
+                type="text" placeholder="Search products by name" />
+              <input type="hidden" id="retreat-name-sharer-id" name="Sharer_Product_Id" value="" />
+              <div id="retreat-name-sharer-list"
+                class="hidden mt-1 w-full bg-white rounded-md border border-slate-200 text-sm max-h-60 overflow-auto">
+              </div>
+            </div>
+            <div id="retreat-name-sharer-error" class="text-red-500 text-xs mt-1 hidden">Sharer Retreat Name is
+              required.</div>
+          </div>
+          <!-- 10. Sharer Primary Wellness Goal (multiselect) -->
+          <div class="mt-3 relative" id="sharer-primary-wellness-wrap">
+            <label class="block text-sm font-medium text-slate-700">Sharer Primary Wellness Goal</label>
+
+            <button id="sharer-primary-wellness-btn" type="button"
+              class="mt-2 w-full text-left rounded-md border border-slate-300 px-3 py-2 bg-white shadow-sm flex items-center justify-between focus:outline-none">
+              <span id="sharer-primary-wellness-placeholder" class="text-sm text-slate-500">Select wellness goals</span>
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-slate-400" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div id="sharer-wellness-error" class="text-red-500 text-xs mt-1 hidden">Please select at least one wellness
+              goal for sharer.</div>
+
+            <div id="sharer-primary-wellness-menu"
+              class="hidden absolute z-50 mt-1 w-full bg-white rounded-md border border-slate-200 shadow-lg p-3 text-sm max-h-56 overflow-auto">
+              <label class="flex items-center gap-2 py-1"><input type="checkbox" value="Healing/Disease Reversal"
+                  class="sharer-wellness-option" /> Healing/Disease Reversal</label>
+              <label class="flex items-center gap-2 py-1"><input type="checkbox" value="Immunity Boost"
+                  class="sharer-wellness-option" /> Immunity Boost</label>
+              <label class="flex items-center gap-2 py-1"><input type="checkbox" value="Detox"
+                  class="sharer-wellness-option" /> Detox</label>
+              <label class="flex items-center gap-2 py-1"><input type="checkbox" value="Weight Management"
+                  class="sharer-wellness-option" /> Weight Management</label>
+              <label class="flex items-center gap-2 py-1"><input type="checkbox" value="Relaxation"
+                  class="sharer-wellness-option" /> Relaxation</label>
+              <label class="flex items-center gap-2 py-1"><input type="checkbox" value="Stress Management"
+                  class="sharer-wellness-option" /> Stress Management</label>
+              <label class="flex items-center gap-2 py-1"><input type="checkbox" value="Fitness"
+                  class="sharer-wellness-option" /> Fitness</label>
+              <label class="flex items-center gap-2 py-1"><input type="checkbox" value="Ayurvedic Panchakarma"
+                  class="sharer-wellness-option" /> Ayurvedic Panchakarma</label>
+              <label class="flex items-center gap-2 py-1"><input type="checkbox" value="Emotional Healing"
+                  class="sharer-wellness-option" /> Emotional Healing</label>
+              <label class="flex items-center gap-2 py-1"><input type="checkbox" value="Injury Management/Rehab"
+                  class="sharer-wellness-option" /> Injury Management/Rehab</label>
+              <label class="flex items-center gap-2 py-1"><input type="checkbox" value="PCOD/PCOS Management"
+                  class="sharer-wellness-option" /> PCOD/PCOS Management</label>
+              <label class="flex items-center gap-2 py-1"><input type="checkbox" value="Diabetes Management"
+                  class="sharer-wellness-option" /> Diabetes Management</label>
+              <label class="flex items-center gap-2 py-1"><input type="checkbox" value="Hypothyroidism Management"
+                  class="sharer-wellness-option" /> Hypothyroidism Management</label>
+              <label class="flex items-center gap-2 py-1"><input type="checkbox" value="Heart Health"
+                  class="sharer-wellness-option" /> Heart Health</label>
+              <label class="flex items-center gap-2 py-1"><input type="checkbox" value="IBS Management"
+                  class="sharer-wellness-option" /> IBS Management</label>
+              <label class="flex items-center gap-2 py-1"><input type="checkbox" value="Other"
+                  class="sharer-wellness-option" /> Other</label>
+
+              <div class="mt-3 flex justify-end gap-2">
+                <button id="sharer-wellness-clear" type="button"
+                  class="text-xs px-3 py-1 rounded bg-slate-100 border">Clear</button>
+                <button id="sharer-wellness-done" type="button"
+                  class="text-xs px-3 py-1 rounded bg-indigo-600 text-white">Done</button>
+              </div>
+            </div>
+
+            <div id="sharer-primary-wellness-selected" class="mt-2 flex flex-wrap gap-2 text-sm"></div>
+            <input type="hidden" id="sharer_primary_wellness_value" name="Sharer_Primary_Wellness_Goal" value="" />
+          </div>
+          <!-- 11. Sharer Health Form Status -->
+          <div class="mt-3">
+            <label for="sharer-health-status" class="block text-sm font-medium text-slate-700">Sharer Health Form Status </label>
+            <select id="sharer-health-status" name="Sharer_Health_Form_Status"
+              class="mt-1 block w-full rounded-md border border-slate-300 px-3 py-2 shadow-sm focus:border-indigo-500 focus:ring">
+              <option value="">-- select status --</option>
+              <option>Submitted</option>
+              <option>Not Submitted</option>
+              <option>Under Review</option>
+              <option>Approved</option>
+              <option>Not Approved</option>
+              <option>Reports requested</option>
+              <option>Escalation</option>
+              <option>Expired</option>
+            </select>
+            <div id="sharer-health-status-error" class="text-red-500 text-xs mt-1 hidden">Sharer Health Status is
+              required.</div>
+          </div>
+        </fieldset>
+
+        <!-- Date And Notes Fields -->
+        <!-- <div class="mt-4 pt-4 border-t border-slate-100"> -->
+            <!-- <h3 class="text-sm font-medium text-slate-700 mb-3">Dates & Notes</h3> -->
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <label for="check_in_date" class="block text-sm font-medium text-slate-700">Check-in Date <span class="text-red-500">*</span></label>
+                    <input type="date" id="check_in_date" name="Check_in_Date" 
+                        class="mt-1 block w-full rounded-md border border-slate-300 px-3 py-2 shadow-sm focus:border-indigo-500 focus:ring" />
+                    <div id="check-in-date-error" class="text-red-500 text-xs mt-1 hidden">Check-in date is required.</div>
+                </div>
+
+                <div>
+                    <label for="departure_date" class="block text-sm font-medium text-slate-700">Departure Date <span class="text-red-500">*</span></label>
+                    <input type="date" id="departure_date" name="Departure_Date" 
+                        class="mt-1 block w-full rounded-md border border-slate-300 px-3 py-2 shadow-sm focus:border-indigo-500 focus:ring" />
+                    <div id="departure-date-error" class="text-red-500 text-xs mt-1 hidden">Departure date is required.</div>
+                </div>
+            </div>
+            <div class="mt-4">
+                <label for="primary_hwq_notes" class="block text-sm font-medium text-slate-700">Primary HWQ Notes</label>
+                <textarea id="primary_hwq_notes" name="Primary_HWQ_Notes" rows="3"
+                    class="mt-1 block w-full rounded-md border border-slate-300 px-3 py-2 shadow-sm focus:border-indigo-500 focus:ring"
+                    placeholder="Add notes for primary guest..."></textarea>
+            </div>            
+            <div class="mt-4">
+                <label for="sharer_hwq_notes" class="block text-sm font-medium text-slate-700">Sharer HWQ Notes</label>
+                <textarea id="sharer_hwq_notes" name="Sharer_HWQ_Notes" rows="3"
+                    class="mt-1 block w-full rounded-md border border-slate-300 px-3 py-2 shadow-sm focus:border-indigo-500 focus:ring"
+                    placeholder="Add notes for Sharer guest..."></textarea>
+            </div>
+        <!-- </div> -->
+
+        <!-- Actions -->
+        <div class="flex items-center gap-3 pt-4 border-t border-slate-100">
+          <button id="submit-btn" type="submit"
+            class="inline-flex items-center rounded-md bg-emerald-600 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-700">Save
+            to Deal</button>
+          <button id="cancel-btn" type="button"
+            class="inline-flex items-center rounded-md border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50">Cancel</button>
+          <div id="message" role="status" class="ml-auto text-sm"></div>
+        </div>
+      </form>
+    </main>
+  </div>
+  <script>
+    // helper to extract RecordID from PageLoad payload robustly
+    function getRecordIdFromPageLoad(data) {
+      return data.RecordID || data.recordId || (data.Entity && (data.Entity.Id || data.Entity.id)) || data.EntityId || '';
+    }
+
+    // reusable multiselect factory
+    function createMultiSelect(cfg) {
+      const wrap = document.getElementById(cfg.wrapId);
+      const btn = document.getElementById(cfg.btnId);
+      const menu = document.getElementById(cfg.menuId);
+      const placeholder = document.getElementById(cfg.placeholderId);
+      const options = Array.from(document.querySelectorAll('.' + cfg.optionClass));
+      const selectedContainer = document.getElementById(cfg.selectedContainerId);
+      const hiddenInput = document.getElementById(cfg.hiddenInputId);
+      const doneBtn = document.getElementById(cfg.doneId);
+      const clearBtn = document.getElementById(cfg.clearId);
+
+      function updateDisplay() {
+        const checked = options.filter(o => o.checked).map(o => o.value);
+        hiddenInput.value = checked.join(',');
+        selectedContainer.innerHTML = '';
+        if (checked.length === 0) {
+          placeholder.textContent = 'Select wellness goals';
+          placeholder.classList.remove('text-slate-700');
+          placeholder.classList.add('text-slate-500');
+        } else {
+          placeholder.textContent = checked.join(', ');
+          placeholder.classList.remove('text-slate-500');
+          placeholder.classList.add('text-slate-700');
+          checked.forEach(v => {
+            const pill = document.createElement('span');
+            pill.className = 'text-xs bg-slate-100 px-2 py-1 rounded-full';
+            pill.textContent = v;
+            selectedContainer.appendChild(pill);
+          });
+        }
+      }
+
+      options.forEach(cb => cb.addEventListener('change', updateDisplay));
+      btn.addEventListener('click', e => { e.preventDefault(); menu.classList.toggle('hidden'); });
+      doneBtn.addEventListener('click', () => menu.classList.add('hidden'));
+      clearBtn.addEventListener('click', () => { options.forEach(o => o.checked = false); updateDisplay(); });
+      document.addEventListener('click', evt => { if (!wrap.contains(evt.target)) menu.classList.add('hidden'); });
+
+      updateDisplay();
+      return {
+        setFromCSV(value) {
+          let vals = []; // Default to empty array
+
+          if (Array.isArray(value)) {
+            vals = value.map(s => String(s || '').trim()).filter(Boolean);
+          } else if (typeof value === 'string') {
+            vals = value.split(',').map(s => s.trim()).filter(Boolean);
+          }
+          options.forEach(o => { o.checked = vals.includes(o.value); });
+          updateDisplay();
+        },
+        getValues() {
+          return hiddenInput.value ? hiddenInput.value.split(',').map(s => s.trim()).filter(Boolean) : [];
+        }
+      };
+    }
+
+    function createAutocomplete(cfg) {
+      const input = document.getElementById(cfg.inputId);
+      const list = document.getElementById(cfg.listId);
+      const hiddenId = document.getElementById(cfg.hiddenId);
+      const wrap = document.getElementById(cfg.wrapId);
+
+      if (!input || !list || !hiddenId || !wrap) {
+        console.warn('Autocomplete init failed for', cfg.inputId, 'Missing one or more elements.');
+        return;
+      }
+
+      function debounce(fn, wait) {
+        let t;
+        return function (...args) {
+          clearTimeout(t);
+          t = setTimeout(() => fn.apply(this, args), wait);
+        };
+      }
+
+      function escapeHtml(s) {
+        return String(s || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+      }
+
+      function renderResults(records) {
+        if (!records || records.length === 0) {
+          list.innerHTML = '<div class="px-3 py-2 text-slate-500">No matches</div>';
+          list.classList.remove('hidden');
+          return;
+        }
+        list.innerHTML = records.map((r, idx) => {
+          // Use the displayField, with fallbacks for common names
+          const name = r[cfg.displayField] || r.Name || r.Product_Name || r.Full_Name || '';
+          return `<button type="button" data-id="${r.id}" data-name="${escapeHtml(name)}" class="w-full text-left px-3 py-2 hover:bg-slate-100 focus:bg-slate-100 suggestion-item" data-idx="${idx}">${escapeHtml(name)}</button>`;
+        }).join('');
+        list.classList.remove('hidden');
+      }
+
+      //  Function with searchrecord
+      // const doSearch = debounce(function (q) {
+      //   if (!q || q.length < 1) {
+      //     list.classList.add('hidden');
+      //     return;
+      //   }
+      //   ZOHO.CRM.API.searchRecord({ Entity: cfg.entity, Type: "word", Query: q })
+      //     .then(function (resp) {
+      //       const records = (resp && resp.data) ? resp.data : [];
+      //       renderResults(records);
+      //       console.log("hit");
+      //     })
+      //     .catch(function (err) {
+      //       console.error(cfg.entity + ' search error', err);
+      //       list.innerHTML = `<div class="px-3 py-2 text-red-500">Search error for ${cfg.entity}</div>`;
+      //       list.classList.remove('hidden');
+      //     });
+      // }, 250);
+
+      // --------------------------------------------------------doSearch function Using COQL with one page or 200 rec
+
+      // const doSearch = debounce(function (q) {
+      //   if (!q || q.length < 1) {
+      //     list.classList.add('hidden');
+      //     return;
+      //   }
+
+      //   const coqlQuery = `select id, ${cfg.displayField} from ${cfg.entity} where ${cfg.displayField} like '%${q}%' limit 200`;
+
+      //   ZOHO.CRM.API.coql({ select_query: coqlQuery })
+      //     .then(function (resp) {
+      //       const records = (resp && resp.data) ? resp.data : [];
+            
+      //       renderResults(records);
+      //       console.log("hit (COQL)");
+      //     })
+      //     .catch(function (err) {
+      //       console.error(cfg.entity + ' COQL search error', err, coqlQuery);
+          
+      //       if (String(err).includes('invalid column')) {
+      //         list.innerHTML = `<div class="px-3 py-2 text-red-500">COQL Error: Field '${cfg.displayField}' may not exist on '${cfg.entity}'.</div>`;
+      //       } else {
+      //         list.innerHTML = `<div class="px-3 py-2 text-red-500">COQL search error for ${cfg.entity}</div>`;
+      //       }
+      //       list.classList.remove('hidden');
+      //     });
+
+      // }, 250);
+
+      // The function must now be marked 'async' to use await -------------------------Limit 1000
+      const doSearch = debounce(async function (q) { 
+        if (!q || q.length < 1) {
+          list.classList.add('hidden');
+          return;
+        }
+
+        list.innerHTML = `<div class="px-3 py-2 text-slate-500">Searching records...</div>`;
+        list.classList.remove('hidden');
+
+        let allRecords = [];
+        const maxPages = 5;
+        const limitPerPage = 200;
+
+        try {
+            for (let page = 1; page <= maxPages; page++) { 
+                const coqlQuery = `select id, ${cfg.displayField} from ${cfg.entity} where ${cfg.displayField} like '${q}%' limit ${limitPerPage}`;
+
+                const resp = await ZOHO.CRM.API.coql({ 
+                    select_query: coqlQuery,
+                    page: page
+                });
+
+                const pageRecords = (resp && resp.data) ? resp.data : [];
+                allRecords = allRecords.concat(pageRecords); 
+
+                if (pageRecords.length < limitPerPage) {
+                    break;
+                }
+            }
+
+            renderResults(allRecords); 
+            console.log(`hit (Fetched ${allRecords.length} records)`);
+
+        } catch (err) {
+            console.error(cfg.entity + ' COQL search error', err);
+            list.innerHTML = `<div class="px-3 py-2 text-red-500">COQL pagination error for ${cfg.entity}</div>`;
+            list.classList.remove('hidden');
+        }
+
+      }, 250);
+
+      // typing behavior: clear selected and search
+      input.addEventListener('input', function (e) {
+        hiddenId.value = ''; // Clear ID when user types
+        doSearch(e.target.value.trim());
+      });
+
+      // clicking a suggestion
+      list.addEventListener('click', function (e) {
+        const btn = e.target.closest('button[data-id]');
+        if (!btn) return;
+        const id = btn.getAttribute('data-id');
+        const name = btn.getAttribute('data-name');
+        input.value = name;
+        hiddenId.value = id; // Set the ID
+        list.classList.add('hidden');
+        input.focus();
+      });
+
+      // hide suggestions if clicking outside the input & list
+      document.addEventListener('click', function (evt) {
+        if (!wrap.contains(evt.target)) list.classList.add('hidden');
+      });
+
+      // helper to prefill lookup from record (name + id)
+      if (cfg.prefillHelperName) {
+        window[cfg.prefillHelperName] = function ({ id, name }) {
+          if (id) hiddenId.value = id;
+          if (name) input.value = name;
+        };
+      }
+    }
+
+    // create both multiselects
+    const primaryMS = createMultiSelect({
+      wrapId: 'primary-wellness-wrap',
+      btnId: 'primary-wellness-btn',
+      menuId: 'primary-wellness-menu',
+      placeholderId: 'primary-wellness-placeholder',
+      optionClass: 'primary-wellness-option',
+      selectedContainerId: 'primary-wellness-selected',
+      hiddenInputId: 'primary_wellness_value',
+      doneId: 'primary-wellness-done',
+      clearId: 'primary-wellness-clear'
+    });
+
+    const sharerMS = createMultiSelect({
+      wrapId: 'sharer-primary-wellness-wrap',
+      btnId: 'sharer-primary-wellness-btn',
+      menuId: 'sharer-primary-wellness-menu',
+      placeholderId: 'sharer-primary-wellness-placeholder',
+      optionClass: 'sharer-wellness-option',
+      selectedContainerId: 'sharer-primary-wellness-selected',
+      hiddenInputId: 'sharer_primary_wellness_value',
+      doneId: 'sharer-wellness-done',
+      clearId: 'sharer-wellness-clear'
+    });
+
+    // show/hide sharer fields when double occupancy === '1'
+
+      const doubleInput = document.getElementById('double_occupancy');
+      const sharerSection = document.getElementById('sharer-fields');
+      function toggleSharer() {
+        if (String(doubleInput.value).trim() === '1') sharerSection.classList.remove('hidden');
+        else sharerSection.classList.add('hidden');
+
+      }
+      doubleInput.addEventListener('input', toggleSharer);
+
+    // PageLoad -> fetch record & populate
+    ZOHO.embeddedApp.on('PageLoad', function (data) {
+  
+      const recordId = getRecordIdFromPageLoad(data);
+      if (!recordId) {
+        console.warn('Record ID not found in PageLoad payload', data);
+        return;
+      }
+      document.getElementById('record-id').value = recordId;
+
+      ZOHO.CRM.API.getRecord({ Entity: 'Deals', RecordID: recordId })
+        .then(function (resp) {
+          if (resp && resp.data && resp.data.length) {
+            const rec = resp.data[0];
+            console.log("deal:  - ",resp);
+            var contactID = rec.Contact_Name_Double?.id; 
+
+          if (contactID) { // Only fetch contact if ID exists
+              ZOHO.CRM.API.getRecord({ Entity: 'Contacts', RecordID: contactID }).then(function(conresp){
+                  const cont = conresp.data[0];
+                  
+                  if(cont?.Full_Name) document.getElementById('contact-name-double').value = cont.Full_Name;
+                  document.getElementById('contact-name-double-id').value = contactID;
+              }).catch(err => console.error('Error fetching Contact record', err));
+          }
+
+            if (rec.Package) document.getElementById('type-retreat').value = rec.Package.name;
+            if (rec.If_DBL_then_mention_Retreat_name_for_Sharer) document.getElementById('retreat-name-sharer').value = rec.If_DBL_then_mention_Retreat_name_for_Sharer.name;
+            if (rec.If_DBL_then_mention_Retreat_name_for_Sharer) document.getElementById('retreat-name-sharer-id').value = rec.If_DBL_then_mention_Retreat_name_for_Sharer.id;
+            //if (rec.Contact_Name_Double) document.getElementById('contact-name-double').value = rec.Contact_Name_Double.name;
+            if (rec.Type_of_Rooms) document.getElementById('type_of_rooms').value = rec.Type_of_Rooms;
+            if (rec.Number_of_Nights) document.getElementById('number_of_nights').value = rec.Number_of_Nights;
+            if (rec.Arrival_Date) document.getElementById('check_in_date').value = rec.Arrival_Date;
+            if (rec.Departure_Date) document.getElementById('departure_date').value = rec.Departure_Date;
+            if (rec.Primary_HWQ_Notes) document.getElementById('primary_hwq_notes').value = rec.Primary_HWQ_Notes;
+            if (rec.Sharer_HWQ_Notes) document.getElementById('sharer_hwq_notes').value = rec.Sharer_HWQ_Notes;
+            
+            if (rec.Primary_Health_form_Status) document.getElementById('primary-health-status').value = rec.Primary_Health_form_Status; // <-- Corrected
+
+            if (rec.SGL !== undefined) document.getElementById('single_occupancy').value = rec.SGL;
+            if (rec.DBL !== undefined) document.getElementById('double_occupancy').value = rec.DBL;
+
+            if (rec.Sharer_Health_Form_Status !== undefined) document.getElementById('sharer-health-status').value = rec.Sharer_Health_Form_Status;
+
+            // populate multiselects if values exist (expect CSV strings)
+            if (rec.Primary_Wellness_Goal) primaryMS.setFromCSV(rec.Primary_Wellness_Goal);
+            if (rec.Sharer_Primary_Wellness_Goal2) sharerMS.setFromCSV(rec.Sharer_Primary_Wellness_Goal2); // Assuming API name is Sharer_Primary_Wellness_Goal
+
+            // --- Prefill Lookups ---
+            // (This was commented out in your original file, I've enabled it)
+
+            // if Package is a lookup object, set name + id
+            if (rec.Package && rec.Package.id) {
+              if (window.setTypeRetreatLookup) setTypeRetreatLookup({ id: rec.Package.id, name: rec.Package.name });
+            }
+
+            // Contact lookup prefill (if stored as lookup object / id)
+            if (rec.Sharer_Contact_Name && rec.Sharer_Contact_Name.id) {
+              const cid = rec.Sharer_Contact_Name.id;
+              const cname = rec.Sharer_Contact_Name.name || rec.Sharer_Contact_Name.Full_Name || '';
+              if (window.setContactLookup) setContactLookup({ id: cid, name: cname });
+            }
+
+            // Sharer product prefill (if lookup object)
+            if (rec.Sharer_Product_Name && rec.Sharer_Product_Name.id) {
+              const spid = rec.Sharer_Product_Name.id;
+              const spname = rec.Sharer_Product_Name.name || rec.Sharer_Product_Name.Product_Name || '';
+              if (window.setSharerProductLookup) setSharerProductLookup({ id: spid, name: spname });
+            }
+
+            toggleSharer();
+          }
+        })
+        .catch(err => console.error('Error fetching Deal record', err));
+    });
+
+    // Submit -> update record
+    document.getElementById('deal-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      // --- 1. Determine if Sharer Fields are Required ---
+      const doubleOccupancyValue = document.getElementById('double_occupancy').value.trim();
+      const parsedDOV = parseInt(doubleOccupancyValue);
+      let isSharerRequired = (doubleOccupancyValue === '1');
+
+      //console.log(" Is Sharer Required: ", isSharerRequired);
+      if (doubleOccupancyValue === '1') {
+        isSharerRequired = true;
+      }
+
+      console.log(" Is Sharer Required: ", isSharerRequired);
+
+      const mandatoryFields = [
+        {
+          id: 'type-retreat-id',
+          inputEl: document.getElementById('type-retreat'),
+          errorEl: document.getElementById('type-retreat-error'),
+          check: () => document.getElementById('type-retreat-id').value.trim() !== ''
+        },
+        {
+          id: 'primary_wellness_value',
+          inputEl: document.getElementById('primary-wellness-btn'),
+          errorEl: document.getElementById('primary-wellness-error'),
+          check: () => primaryMS.getValues().length > 0
+        },
+        {
+          id: 'primary-health-status',
+          inputEl: document.getElementById('primary-health-status'),
+          errorEl: document.getElementById('primary-health-status-error'),
+          check: () => document.getElementById('primary-health-status').value.trim() !== ''
+        },
+        {
+          id: 'type_of_rooms',
+          inputEl: document.getElementById('type_of_rooms'),
+          errorEl: document.getElementById('type-of-rooms-error'),
+          check: () => document.getElementById('type_of_rooms').value.trim() !== ''
+        },
+        {
+          id: 'number_of_nights',
+          inputEl: document.getElementById('number_of_nights'),
+          errorEl: document.getElementById('number-of-nights-error'),
+          check: () => document.getElementById('number_of_nights').value.trim() !== ''
+        },
+        {
+          id: 'single_occupancy',
+          inputEl: document.getElementById('single_occupancy'),
+          errorEl: document.getElementById('single-occupancy-error'),
+          check: () => document.getElementById('single_occupancy').value.trim() !== ''
+        },
+        {
+          id: 'double_occupancy',
+          inputEl: document.getElementById('double_occupancy'),
+          errorEl: document.getElementById('double-occupancy-error'),
+          check: () => document.getElementById('double_occupancy').value.trim() !== ''
+        },
+
+        // Sharer Fields (Conditional Mandatory)
+        {
+          id: 'contact-name-double-id',
+          inputEl: document.getElementById('contact-name-double'),
+          errorEl: document.getElementById('contact-name-double-error'),
+          check: () => document.getElementById('contact-name-double-id').value.trim() !== '',
+          condition: isSharerRequired
+        },
+        {
+          id: 'retreat-name-sharer-id',
+          inputEl: document.getElementById('retreat-name-sharer'),
+          errorEl: document.getElementById('retreat-name-sharer-error'),
+          check: () => document.getElementById('retreat-name-sharer-id').value.trim() !== '',
+          condition: isSharerRequired
+        },
+        {
+          id: 'sharer_primary_wellness_value',
+          inputEl: document.getElementById('sharer-primary-wellness-btn'),
+          errorEl: document.getElementById('sharer-wellness-error'),
+          check: () => sharerMS.getValues().length > 0,
+          condition: isSharerRequired
+        },
+        {
+          id: 'sharer-health-status',
+          inputEl: document.getElementById('sharer-health-status'),
+          errorEl: document.getElementById('sharer-health-status-error'),
+          check: () => document.getElementById('sharer-health-status').value.trim() !== '',
+          condition: isSharerRequired
+        },
+        {
+          id: 'check_in_date',
+          inputEl: document.getElementById('check_in_date'),
+          errorEl: document.getElementById('check-in-date-error'),
+          check: () => document.getElementById('check_in_date').value.trim() !== ''
+        },
+        {
+          id: 'departure_date',
+          inputEl: document.getElementById('departure_date'),
+          errorEl: document.getElementById('departure-date-error'),
+          check: () => document.getElementById('departure_date').value.trim() !== ''
+        }
+      ];
+
+      let isValid = true;
+
+      // --- 2. Run Validation on all fields ---
+      mandatoryFields.forEach(field => {
+
+        // 🚨 NULL CHECK ADDED HERE TO PREVENT CLASSLIST ERROR
+        if (!field.errorEl || !field.inputEl) {
+          console.error(`Validation element missing for field ID: ${field.id}. Check HTML element IDs.`);
+          isValid = false;
+          return;
+        }
+
+        const shouldCheck = field.condition === undefined || field.condition;
+
+        if (shouldCheck && !field.check()) {
+          field.errorEl.classList.remove('hidden');
+          field.inputEl.classList.add('border-red-500');
+          isValid = false;
+        } else {
+          field.errorEl.classList.add('hidden');
+          field.inputEl.classList.remove('border-red-500');
+        }
+      });
+
+      // --- 3. Handle overall form validity ---
+      if (!isValid) {
+        document.getElementById('message').textContent = 'Please correct the highlighted mandatory fields.';
+        return; // Stop form submission
+      }
+
+      document.getElementById('message').textContent = '';
+
+      const id = document.getElementById('record-id').value;
+      if (!id) return document.getElementById('message').textContent = 'Record ID missing';
+
+
+
+      let payload = {
+        id: document.getElementById('record-id').value,
+
+        // Lookups
+        Package: { "id": document.getElementById('type-retreat-id').value },
+        Contact_Name_Double: { "id": document.getElementById('contact-name-double-id').value },
+        If_DBL_then_mention_Retreat_name_for_Sharer: { "id": document.getElementById('retreat-name-sharer-id').value },
+
+        // Standard fields
+        Primary_Health_form_Status: document.getElementById('primary-health-status').value,
+        Type_of_Rooms: document.getElementById('type_of_rooms').value,
+        Number_of_Nights: document.getElementById('number_of_nights').value,
+        SGL: document.getElementById('single_occupancy').value,
+        DBL: document.getElementById('double_occupancy').value,
+        Sharer_Health_Form_Status: document.getElementById('sharer-health-status').value,
+        Arrival_Date: document.getElementById('check_in_date').value, 
+        Departure_Date: document.getElementById('departure_date').value, 
+        Primary_HWQ_Notes: document.getElementById('primary_hwq_notes').value, 
+        Sharer_HWQ_Notes: document.getElementById('sharer_hwq_notes').value,
+        WC_Health_From_Mail: true,
+        // Multiselects
+        Primary_Wellness_Goal: primaryMS.getValues(),
+        Sharer_Primary_Wellness_Goal2: sharerMS.getValues()
+      };
+
+      if (!payload.Package || !payload.Package.id || payload.Package.id.trim() === '') {
+        delete payload.Package;
+      }
+      // Only include sharer fields in payload if they are required (DBL=1) OR if they have a value.
+      // If they are not required (DBL!=1), ensure they are null/deleted if empty.
+
+      if (!isSharerRequired && (!payload.Contact_Name_Double || !payload.Contact_Name_Double.id || payload.Contact_Name_Double.id.trim() === '')) {
+        delete payload.Contact_Name_Double;
+      } else if (isSharerRequired && (!payload.Contact_Name_Double || !payload.Contact_Name_Double.id || payload.Contact_Name_Double.id.trim() === '')) {
+        delete payload.Contact_Name_Double;
+      }
+
+      if (!isSharerRequired && (!payload.If_DBL_then_mention_Retreat_name_for_Sharer || !payload.If_DBL_then_mention_Retreat_name_for_Sharer.id || payload.If_DBL_then_mention_Retreat_name_for_Sharer.id.trim() === '')) {
+        delete payload.If_DBL_then_mention_Retreat_name_for_Sharer;
+      } else if (isSharerRequired && (!payload.If_DBL_then_mention_Retreat_name_for_Sharer || !payload.If_DBL_then_mention_Retreat_name_for_Sharer.id || payload.If_DBL_then_mention_Retreat_name_for_Sharer.id.trim() === '')) {
+        delete payload.If_DBL_then_mention_Retreat_name_for_Sharer;
+      }
+
+      // Also cleanup Sharer Multiselect and Sharer Health Status if not required and empty
+      if (!isSharerRequired && (payload.Sharer_Primary_Wellness_Goal2.length === 0)) {
+        delete payload.Sharer_Primary_Wellness_Goal2;
+      }
+      if (!isSharerRequired && (payload.Sharer_Health_Form_Status.trim() === '')) {
+        delete payload.Sharer_Health_Form_Status;
+      }
+
+
+      document.getElementById('message').textContent = 'Saving...';
+
+      ZOHO.CRM.API.updateRecord({ Entity: 'Deals', APIData: payload })
+        .then(function (resp) {
+          document.getElementById('message').textContent = 'Saved';
+          console.log("Saved: ", resp);
+          // setTimeout(() => (document.getElementById('message').textContent = ''), 2500);
+          setTimeout(() =>(window.alert("WC Health Form is initiated."),100));
+
+          ZOHO.CRM.UI.Popup.close();
+        })
+        .catch(function (err) {
+          console.error('update error', err);
+          document.getElementById('message').textContent = 'Error saving';
+        });
+    });
+   // Cancel button closes widget
+    document.getElementById('cancel-btn').addEventListener('click', function () {
+      ZOHO.CRM.UI.Popup.close()
+    });
+    // 1. Type of Retreat / Package (Products)
+    createAutocomplete({
+      inputId: 'type-retreat',
+      listId: 'type-retreat-list',
+      hiddenId: 'type-retreat-id',
+      wrapId: 'type-retreat-wrap',
+      entity: 'Products',
+      displayField: 'Product_Name',
+      prefillHelperName: 'setTypeRetreatLookup'
+    });
+
+    // 8. Contact Name for Double Occupancy (Contacts)
+    createAutocomplete({
+      inputId: 'contact-name-double',
+      listId: 'contact-name-list',
+      hiddenId: 'contact-name-double-id',
+      wrapId: 'contact-name-wrap',
+      entity: 'Contacts',
+      displayField: 'Full_Name', // Standard Zoho field, adjust if needed
+      prefillHelperName: 'setContactLookup'
+    });
+
+    // 9. Retreat Name for Sharer (Products)
+    createAutocomplete({
+      inputId: 'retreat-name-sharer',
+      listId: 'retreat-name-sharer-list',
+      hiddenId: 'retreat-name-sharer-id',
+      wrapId: 'sharer-type-retreat-wrap',
+      entity: 'Products',
+      displayField: 'Product_Name',
+      prefillHelperName: 'setSharerProductLookup'
+    });
+
+    ZOHO.embeddedApp.init();
+  </script>
+</body>
+
+</html>
